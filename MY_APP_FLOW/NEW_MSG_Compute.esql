@@ -1,0 +1,25 @@
+BROKER SCHEMA MY_APP_FLOW
+
+CREATE COMPUTE MODULE NEW_MSG_Compute
+    CREATE FUNCTION Main() RETURNS BOOLEAN
+    BEGIN
+       -- SET OutputRoot = InputRoot;
+
+		IF (InputRoot.XMLNSC.StudentDetails.Student.Marks >=40)
+		THEN
+		SET	OutputRoot.XMLNSC.Result.Status = 'Pass';
+		ELSE
+				SET	OutputRoot.XMLNSC.Result.Status = 'FAIL';
+		END IF;
+		
+		 SET OutputLocalEnvironment.Destination.MQ.DestinationData[1].queueName='OUTmq2.LOCAL';
+		 SET OutputLocalEnvironment.Destination.MQ.DestinationData[2].queueName='OUTmq1.LOCAL';
+		 
+        RETURN TRUE;
+    END;
+END MODULE;
+
+
+
+
+
